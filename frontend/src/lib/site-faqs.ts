@@ -22,6 +22,6 @@ export const generalFaqs: ToolFaq[] = [
   {
     question: 'Why is the first check sometimes slow?',
     answer:
-      'Our API sleeps when idle to keep the service free. The first request after a quiet period can take up to a minute while it wakes up; later checks are fast.',
+      'Our API sleeps when idle to keep the service free. The first request after a quiet period can take up to a minute while it wakes up; later checks are much quicker, though a full site analysis can still take up to 30 seconds because of the speed test.',
   },
 ];
