@@ -53,7 +53,7 @@ Also export:
   imports keep compiling; remove any that end up unused.
 
 `site-config.ts` `ROUTES` is derived from `allTools` plus static pages (`/`, `/about`, `/faq`,
-`/privacy`, `/contact`) instead of a hand-maintained list. Add `CONTACT_EMAIL` constant.
+`/privacy`, and `/contact` only when a contact email is configured) instead of a hand-maintained list. Add `CONTACT_EMAIL` constant (see "Contact email").
 
 ## 2. Navigation
 
@@ -135,7 +135,7 @@ layout, H1, "Last updated" where relevant), and included in the sitemap.
     the public target; Analyze also calls Google PageSpeed Insights. Results are not stored.
   - Image tools: processed entirely in the browser; files never uploaded.
   - Analytics: Google Analytics and Vercel Analytics (cookies/identifiers, links to their policies).
-  - No accounts, no selling of data; contact email for questions. "Last updated" date.
+  - No accounts, no selling of data; contact email line only if configured. "Last updated" date.
 - **`/contact`** — short intro + `mailto:${CONTACT_EMAIL}` button and the address shown as text.
 
 ## 6. Out of scope (Phase 1)
@@ -156,6 +156,12 @@ Search, history, share links, skeletons, any new tools, backend changes, visual 
   - `/sitemap.xml` lists the 4 new pages and all tools.
   - View source on a tool page shows valid `FAQPage` and `BreadcrumbList` JSON-LD.
 
-## Open item
+## Contact email (optional)
 
-- `CONTACT_EMAIL` value — to be supplied by the site owner before release.
+The site owner has no contact address yet. `CONTACT_EMAIL` is read from
+`NEXT_PUBLIC_CONTACT_EMAIL` (empty by default):
+
+- **Unset:** `/contact` is not built (returns 404 via `notFound()`), and is omitted from the header,
+  mobile nav, footer, and sitemap. The Privacy page's contact line is omitted.
+- **Set:** everything above appears automatically — no code change, just the Vercel env var
+  and a redeploy.
