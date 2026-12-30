@@ -22,9 +22,12 @@ export default function PrivacyPage() {
         <p>
           When you use a website tool (Analyze, HTTP Headers, Broken Links, DNS, SSL, Uptime, IP
           lookup), the URL, domain or IP address you enter is sent to our API at
-          api.webpulsesai.com. The API contacts the public target to perform the check and returns
-          the result to your browser. The Analyze tool also sends the URL to Google PageSpeed
-          Insights to measure performance. We do not store your results.
+          api.webpulsesai.com. For most tools, the API contacts the public target to perform the
+          check and returns the result to your browser. The Analyze tool also sends the URL to
+          Google PageSpeed Insights to measure performance. The IP / Geolocation tool sends the IP address (resolved from the domain if
+          you enter one) to ipwho.is, a third-party geolocation service. If you download a PDF
+          report, the report data is sent to our API to generate the file. We do not store your
+          results.
         </p>
         <p>
           Like most web servers, our hosting providers may keep short-lived technical logs (such as
@@ -42,7 +45,8 @@ export default function PrivacyPage() {
         <h2>Analytics</h2>
         <p>
           We use Google Analytics and Vercel Analytics to understand how the site is used (for
-          example, which pages are visited). Google Analytics may set cookies. You can learn more in{' '}
+          example, which pages are visited). Page addresses are sent without query parameters, so
+          the websites you check are not included. Google Analytics may set cookies. You can learn more in{' '}
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
             Google&apos;s Privacy Policy
           </a>{' '}
