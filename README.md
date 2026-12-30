@@ -74,6 +74,7 @@ Open `http://localhost:3000`
 | Variable | Required | Default |
 |----------|----------|---------|
 | `NEXT_PUBLIC_API_URL` | No | `http://localhost:3001` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | No | — (Contact page hidden when unset) |
 
 ## Testing
 
@@ -111,6 +112,7 @@ Render free tier: API sleeps after 15 min idle; first request may take ~1 min to
 |----------|-------|
 | `NEXT_PUBLIC_API_URL` | `https://api.webpulsesai.com` |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.webpulsesai.com` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | optional, e.g. `contact@webpulsesai.com` |
 
 **Backend (Render)**
 
