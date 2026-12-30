@@ -1,4 +1,4 @@
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site-config';
+import { SITE_DESCRIPTION, SITE_NAME } from '@/lib/site-config';
 
 export default function Manifest() {
   return {

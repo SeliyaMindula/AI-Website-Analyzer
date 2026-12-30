@@ -1,9 +1,22 @@
 import type { Metadata } from 'next';
+import { allTools } from '@/lib/tools-config';
 
 export const SITE_NAME = 'WebPulses AI';
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.webpulsesai.com';
 export const SITE_DESCRIPTION =
   'Free online tools for website SEO analysis, HTTP headers, DNS, SSL, uptime, IP geolocation, and image editing — compress, resize, and convert.';
+
+export const CONTACT_EMAIL = (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? '').trim();
+
+export type SiteLink = { href: string; label: string };
+
+export const companyLinks: SiteLink[] = [
+  { href: '/about', label: 'About' },
+  { href: '/faq', label: 'FAQ' },
+  ...(CONTACT_EMAIL ? [{ href: '/contact', label: 'Contact' }] : []),
+];
+
+export const legalLinks: SiteLink[] = [{ href: '/privacy', label: 'Privacy Policy' }];
 
 export const SITE_KEYWORDS = [
   'website analyzer',
@@ -76,16 +89,18 @@ export const jsonLd = {
   ],
 };
 
-export const ROUTES = [
-  { path: '/', priority: 1, changeFrequency: 'weekly' as const },
-  { path: '/analyze', priority: 0.9, changeFrequency: 'weekly' as const },
-  { path: '/headers', priority: 0.9, changeFrequency: 'weekly' as const },
-  { path: '/broken-links', priority: 0.9, changeFrequency: 'weekly' as const },
-  { path: '/dns', priority: 0.9, changeFrequency: 'weekly' as const },
-  { path: '/ssl', priority: 0.9, changeFrequency: 'weekly' as const },
-  { path: '/uptime', priority: 0.9, changeFrequency: 'weekly' as const },
-  { path: '/ip', priority: 0.9, changeFrequency: 'weekly' as const },
-  { path: '/image/compress', priority: 0.9, changeFrequency: 'weekly' as const },
-  { path: '/image/resize', priority: 0.9, changeFrequency: 'weekly' as const },
-  { path: '/image/convert', priority: 0.9, changeFrequency: 'weekly' as const },
+type Route = {
+  path: string;
+  priority: number;
+  changeFrequency: 'weekly' | 'monthly' | 'yearly';
+};
+
+export const ROUTES: Route[] = [
+  { path: '/', priority: 1, changeFrequency: 'weekly' },
+  ...allTools.map((t) => ({ path: t.href, priority: 0.9, changeFrequency: 'weekly' as const })),
+  ...[...companyLinks, ...legalLinks].map((l) => ({
+    path: l.href,
+    priority: 0.5,
+    changeFrequency: 'monthly' as const,
+  })),
 ];
