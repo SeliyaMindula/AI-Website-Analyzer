@@ -67,8 +67,9 @@ export function MobileNav() {
                     <Link
                       href={tool.href}
                       onClick={close}
-                      className={`flex items-center gap-3 rounded-lg px-2 py-2 text-foreground hover:bg-surface-muted ${
-                        tool.href === pathname ? 'bg-surface-muted text-accent' : ''
+                      aria-current={tool.href === pathname ? 'page' : undefined}
+                      className={`flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-surface-muted ${
+                        tool.href === pathname ? 'text-accent bg-surface-muted' : 'text-foreground'
                       }`}
                     >
                       <tool.icon className="h-4 w-4 text-accent" />
@@ -85,7 +86,10 @@ export function MobileNav() {
                 <Link
                   href={link.href}
                   onClick={close}
-                  className="block rounded-lg px-2 py-2 text-foreground hover:bg-surface-muted"
+                  aria-current={link.href === pathname ? 'page' : undefined}
+                  className={`block rounded-lg px-2 py-2 hover:bg-surface-muted ${
+                    link.href === pathname ? 'text-accent bg-surface-muted' : 'text-foreground'
+                  }`}
                 >
                   {link.label}
                 </Link>

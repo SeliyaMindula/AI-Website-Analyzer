@@ -8,11 +8,18 @@
 |-------|------|
 | `/` | Tools hub |
 | `/analyze` | Full website analysis (SEO, PSI, security, tech, PDF) |
-| `/internet-speed` | Your connection speed (download, upload, ping, jitter) |
 | `/dns` | DNS record lookup |
 | `/ssl` | SSL certificate check |
 | `/uptime` | Site reachability ping |
 | `/ip` | IP / geolocation lookup |
+| `/headers` | HTTP headers checker |
+| `/broken-links` | Broken link checker |
+| `/image/compress` | Image compression (in browser) |
+| `/image/resize` | Image resizing (in browser) |
+| `/image/convert` | Image format conversion (in browser) |
+| `/about` | About WebPulses AI |
+| `/faq` | Frequently asked questions |
+| `/privacy` | Privacy policy |
 
 ## Prerequisites
 
@@ -75,6 +82,7 @@ Open `http://localhost:3000`
 |----------|----------|---------|
 | `NEXT_PUBLIC_API_URL` | No | `http://localhost:3001` |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | No | — (Contact page hidden when unset) |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | No | — (GA4 measurement ID) |
 
 ## Testing
 
@@ -113,6 +121,9 @@ Render free tier: API sleeps after 15 min idle; first request may take ~1 min to
 | `NEXT_PUBLIC_API_URL` | `https://api.webpulsesai.com` |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.webpulsesai.com` |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | optional, e.g. `contact@webpulsesai.com` |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | optional; GA4 measurement ID |
+
+**Google Analytics:** if `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set, open GA4 Admin › Data streams › Enhanced measurement and turn off **Page changes based on browser history events**. The app sends its own page views without query strings; that setting would otherwise send full URLs (including `/analyze?url=…`) and double-count navigations.
 
 **Backend (Render)**
 

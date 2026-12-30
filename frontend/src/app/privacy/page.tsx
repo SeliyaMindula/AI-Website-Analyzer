@@ -31,7 +31,7 @@ export default function PrivacyPage() {
         </p>
         <p>
           Like most web servers, our hosting providers may keep short-lived technical logs (such as
-          IP address and request time) for security and reliability.
+          IP address, request time and the page requested) for security and reliability.
         </p>
       </section>
       <section>
@@ -45,8 +45,9 @@ export default function PrivacyPage() {
         <h2>Analytics</h2>
         <p>
           We use Google Analytics and Vercel Analytics to understand how the site is used (for
-          example, which pages are visited). Page addresses are sent without query parameters, so
-          the websites you check are not included. Google Analytics may set cookies. You can learn more in{' '}
+          example, which pages are visited). We configure analytics to send page addresses without
+          query parameters, so the websites you check are not included. Google Analytics may set
+          cookies. You can learn more in{' '}
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
             Google&apos;s Privacy Policy
           </a>{' '}

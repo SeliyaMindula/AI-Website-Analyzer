@@ -6,9 +6,13 @@ export function VercelAnalytics() {
   return (
     <Analytics
       beforeSend={(event) => {
-        const url = new URL(event.url);
-        url.search = '';
-        return { ...event, url: url.toString() };
+        try {
+          const url = new URL(event.url);
+          url.search = '';
+          return { ...event, url: url.toString() };
+        } catch {
+          return event;
+        }
       }}
     />
   );
