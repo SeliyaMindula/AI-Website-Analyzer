@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { diagnosticsTools, imageTools } from '@/lib/tools-config';
+import { toolGroups } from '@/lib/tools-config';
 
 export function SiteFooter() {
   return (
@@ -11,7 +11,7 @@ export function SiteFooter() {
               Website & Network
             </p>
             <div className="flex flex-wrap gap-x-4 gap-y-2">
-              {diagnosticsTools.map((tool) => (
+              {toolGroups.find((g) => g.id === 'website')!.tools.map((tool) => (
                 <Link
                   key={tool.href}
                   href={tool.href}
@@ -25,7 +25,7 @@ export function SiteFooter() {
           <nav aria-label="Image tools">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted mb-3">Image Tools</p>
             <div className="flex flex-wrap gap-x-4 gap-y-2">
-              {imageTools.map((tool) => (
+              {toolGroups.find((g) => g.id === 'image')!.tools.map((tool) => (
                 <Link
                   key={tool.href}
                   href={tool.href}
