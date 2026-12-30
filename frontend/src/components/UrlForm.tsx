@@ -8,11 +8,13 @@ export function UrlForm({
   loading,
   submitLabel = 'Analyze',
   loadingLabel = 'Analyzing…',
+  defaultValue,
 }: {
   onSubmit: (url: string) => void;
   loading: boolean;
   submitLabel?: string;
   loadingLabel?: string;
+  defaultValue?: string;
 }) {
   const [validationError, setValidationError] = useState<string | null>(null);
 
@@ -40,6 +42,7 @@ export function UrlForm({
         inputMode="url"
         autoComplete="url"
         placeholder="example.com"
+        defaultValue={defaultValue}
         className="wp-input"
       />
       <button type="submit" disabled={loading} className="wp-btn">
