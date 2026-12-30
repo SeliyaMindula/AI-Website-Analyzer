@@ -125,12 +125,12 @@ export const allTools: ToolItem[] = [
     description: 'Crawl your site and find dead links, images, scripts, and CSS.',
     tagline: 'Find dead links, images, scripts, and stylesheets on your site.',
     about:
-      'Enter your site URL and we crawl internal pages (same domain only), extract every link, image, script, and stylesheet, then check each one for 404s and other errors. Great for SEO audits and pre-launch checks.',
+      'Enter your site URL and we crawl internal pages (same domain only), extract every link, image, script, and stylesheet, then check up to 250 of them for 404s and other errors. Great for SEO audits and pre-launch checks.',
     faqs: [
       {
         question: 'How many pages does the broken link checker crawl?',
         answer:
-          'It crawls up to 50 pages on the same domain as the URL you enter and checks every link and asset it finds on them.',
+          'It crawls up to 50 pages on the same domain as the URL you enter and checks up to 250 links and assets found on them, within a 60-second limit per scan.',
       },
       {
         question: 'Why do broken links matter for SEO?',
