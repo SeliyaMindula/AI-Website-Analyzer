@@ -169,17 +169,14 @@ The site owner has no contact address yet. `CONTACT_EMAIL` is read from
 ## Follow-ups carried to Phase 2 (from Phase 1 reviews)
 
 - (Task 1) test file excluded from tsc so never type-checked.
-- (Task 1) npm test needs Node >=22.18 (type stripping); no engines field in frontend/package.json.
-- (Task 1) SiteFooter find(...)! temporary — Task 5 rewrites.
 - (Task 1) broken-links about still says "extract every link" (reads as completeness claim).
 - (Task 3) H1 lost keywords ("Broken Links", "SSL Check") — optional heading field would restore.
 - (Task 3) breadcrumb trail duplicated for JSON-LD and visible component in ToolPageShell.
 - (Task 3) ToolCard h2 under Related tools h2 flattens outline.
-- (Task 4) mobile active link text-foreground overrides text-accent.
 - (Task 4) dropdown stays open on tab-out; two can be open at once.
 - (Task 4) mobile Escape doesn't return focus; no focus trap.
 - (Task 4) dropdown panel lacks max-h/overflow on short viewports.
-- (Task 4) no aria-current on mobile links / About link.
+- (Task 4) no aria-current on the desktop About link.
 - (Task 4) aria-controls targets unrendered element while closed.
 - (Task 4) logo tap on / leaves mobile menu open.
 - (Task 4) matchMedia uses 768px vs Tailwind md=48rem (diverges with non-16px root font).
@@ -190,9 +187,7 @@ The site owner has no contact address yet. `CONTACT_EMAIL` is read from
 - (Tasks 8+9) group/tool names on About/FAQ are <p> not <h3>.
 - (Tasks 8+9) external privacy links open new tab with no hint.
 - (Tasks 8+9) duplicate image FAQ question in /faq JSON-LD (plan-accepted).
-- (Tasks 8+9) GA4 Enhanced Measurement "history events" may send full URL on router.push — user must disable in GA property (not code-fixable here).
+- (Tasks 8+9) GA4 Enhanced Measurement "history events" may send full URL on router.push — documented in README; owner must disable it in the GA property.
 - (Tasks 8+9) GA page_referrer may carry ?url= after full page load.
-- (Tasks 8+9) new URL(event.url) in VercelAnalytics beforeSend assumes absolute URL.
-- (Task 10) root README Tools table stale (/internet-speed listed, /image/* missing).
 - (Task 10) empty untracked dirs frontend/src/app/internet-speed, instant-speed.
 - (Residual) `frontend/package.json` engines `>=22.18` may let Vercel pick a newer Node major; README prerequisites still say Node 18+.
