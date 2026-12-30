@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ToolSeoBlurb } from '@/components/ToolSeoBlurb';
+import { ToolPageShell } from '@/components/ToolPageShell';
 import { pageMetadata } from '@/lib/site-config';
 
 export const metadata: Metadata = pageMetadata({
@@ -10,14 +10,5 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function BrokenLinksLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      {children}
-      <ToolSeoBlurb title="About this tool">
-        Enter your site URL and we crawl internal pages (same domain only), extract every link,
-        image, script, and stylesheet, then check each one for 404s and other errors. Great for
-        SEO audits and pre-launch checks.
-      </ToolSeoBlurb>
-    </>
-  );
+  return <ToolPageShell href="/broken-links">{children}</ToolPageShell>;
 }

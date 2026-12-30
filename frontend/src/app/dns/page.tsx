@@ -12,11 +12,7 @@ export default function DnsPage() {
   const [result, setResult] = useState<DnsLookupResult | null>(null);
 
   return (
-    <main className="flex-1 p-8">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-foreground">DNS Lookup</h1>
-        <p className="text-muted mt-2">View DNS records for any domain.</p>
-      </div>
+    <div>
       <div className="flex justify-center mb-8">
         <DomainForm
           loading={loading}
@@ -36,6 +32,6 @@ export default function DnsPage() {
       </div>
       {error && <p className="text-center text-red-600">{error}</p>}
       {result && <DnsResults result={result} />}
-    </main>
+    </div>
   );
 }

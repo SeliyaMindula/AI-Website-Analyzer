@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ToolSeoBlurb } from '@/components/ToolSeoBlurb';
+import { ToolPageShell } from '@/components/ToolPageShell';
 import { ResizeImageTool } from '@/components/image/ResizeImageTool';
 import { pageMetadata } from '@/lib/site-config';
 
@@ -11,16 +11,8 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ResizeImagePage() {
   return (
-    <main className="flex-1 p-8">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-foreground">Resize Image</h1>
-        <p className="text-muted mt-2">Set width and height in pixels.</p>
-      </div>
+    <ToolPageShell href="/image/resize">
       <ResizeImageTool />
-      <ToolSeoBlurb title="About this tool">
-        Scale images for social media, thumbnails, or web use. Lock aspect ratio to avoid distortion
-        — fast, free, and private.
-      </ToolSeoBlurb>
-    </main>
+    </ToolPageShell>
   );
 }

@@ -12,13 +12,7 @@ export default function BrokenLinksPage() {
   const [result, setResult] = useState<BrokenLinksResult | null>(null);
 
   return (
-    <main className="flex-1 p-8">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-foreground">Broken Link Checker</h1>
-        <p className="text-muted mt-2">
-          Crawl your site and find dead links, images, scripts, and stylesheets.
-        </p>
-      </div>
+    <div>
       <div className="flex justify-center mb-8">
         <UrlForm
           loading={loading}
@@ -45,6 +39,6 @@ export default function BrokenLinksPage() {
       )}
       {error && <p className="text-center text-red-600">{error}</p>}
       {result && <BrokenLinksResults result={result} />}
-    </main>
+    </div>
   );
 }

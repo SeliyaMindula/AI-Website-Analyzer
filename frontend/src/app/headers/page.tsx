@@ -12,11 +12,7 @@ export default function HeadersPage() {
   const [result, setResult] = useState<HeadersCheckResult | null>(null);
 
   return (
-    <main className="flex-1 p-8">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-foreground">HTTP Headers</h1>
-        <p className="text-muted mt-2">Inspect response headers for any URL.</p>
-      </div>
+    <div>
       <div className="flex justify-center mb-8">
         <UrlForm
           loading={loading}
@@ -38,6 +34,6 @@ export default function HeadersPage() {
       </div>
       {error && <p className="text-center text-red-600">{error}</p>}
       {result && <HeadersResults result={result} />}
-    </main>
+    </div>
   );
 }

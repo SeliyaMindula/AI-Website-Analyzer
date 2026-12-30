@@ -16,11 +16,7 @@ export default function AnalyzePage() {
   const [report, setReport] = useState<AnalysisReport | null>(null);
 
   return (
-    <main className="flex-1 p-8">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-foreground">Analyze Site</h1>
-        <p className="text-muted mt-2">SEO, PageSpeed, security, tech stack — in one report.</p>
-      </div>
+    <div>
       <div className="flex justify-center mb-8">
         <UrlForm
           loading={loading}
@@ -51,6 +47,6 @@ export default function AnalyzePage() {
           </div>
         </section>
       )}
-    </main>
+    </div>
   );
 }

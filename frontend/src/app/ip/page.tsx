@@ -12,11 +12,7 @@ export default function IpPage() {
   const [result, setResult] = useState<IpLookupResult | null>(null);
 
   return (
-    <main className="flex-1 p-8">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-foreground">IP / Geolocation</h1>
-        <p className="text-muted mt-2">Look up location and network info for a domain or IP address.</p>
-      </div>
+    <div>
       <div className="flex justify-center mb-8">
         <DomainForm
           loading={loading}
@@ -39,6 +35,6 @@ export default function IpPage() {
       </div>
       {error && <p className="text-center text-red-600">{error}</p>}
       {result && <IpResults result={result} />}
-    </main>
+    </div>
   );
 }
