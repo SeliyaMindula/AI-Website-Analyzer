@@ -9,19 +9,30 @@ import { toolGroups } from '@/lib/tools-config';
 
 export function MobileNav() {
   const pathname = usePathname();
-  const [openOn, setOpenOn] = useState<string | null>(null);
-  const open = openOn === pathname;
-  const close = () => setOpenOn(null);
+  const [open, setOpen] = useState(false);
+  const [prevPath, setPrevPath] = useState(pathname);
+  if (prevPath !== pathname) {
+    setPrevPath(pathname);
+    setOpen(false);
+  }
+  const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') setOpenOn(null);
+      if (e.key === 'Escape') setOpen(false);
     }
     document.addEventListener('keydown', onKeyDown);
+    // The panel is md:hidden, so close it (and unlock scroll) when the viewport widens.
+    const mq = window.matchMedia('(min-width: 768px)');
+    function onBreakpointChange() {
+      if (mq.matches) setOpen(false);
+    }
+    mq.addEventListener('change', onBreakpointChange);
     return () => {
+      mq.removeEventListener('change', onBreakpointChange);
       document.body.style.overflow = previous;
       document.removeEventListener('keydown', onKeyDown);
     };
@@ -34,7 +45,7 @@ export function MobileNav() {
         aria-label={open ? 'Close menu' : 'Open menu'}
         aria-expanded={open}
         aria-controls="mobile-nav"
-        onClick={() => setOpenOn(open ? null : pathname)}
+        onClick={() => setOpen(!open)}
         className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted hover:text-accent hover:bg-surface-muted transition-colors"
       >
         {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}

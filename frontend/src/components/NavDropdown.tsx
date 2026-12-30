@@ -8,8 +8,12 @@ import type { ToolGroup } from '@/lib/tools-config';
 
 export function NavDropdown({ group }: { group: ToolGroup }) {
   const pathname = usePathname();
-  const [openOn, setOpenOn] = useState<string | null>(null);
-  const open = openOn === pathname;
+  const [open, setOpen] = useState(false);
+  const [prevPath, setPrevPath] = useState(pathname);
+  if (prevPath !== pathname) {
+    setPrevPath(pathname);
+    setOpen(false);
+  }
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
@@ -18,11 +22,11 @@ export function NavDropdown({ group }: { group: ToolGroup }) {
   useEffect(() => {
     if (!open) return;
     function onPointerDown(e: PointerEvent) {
-      if (!rootRef.current?.contains(e.target as Node)) setOpenOn(null);
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     }
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
-        setOpenOn(null);
+        setOpen(false);
         buttonRef.current?.focus();
       }
     }
@@ -41,7 +45,7 @@ export function NavDropdown({ group }: { group: ToolGroup }) {
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => setOpenOn(open ? null : pathname)}
+        onClick={() => setOpen(!open)}
         className={`flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:text-accent ${
           active || open ? 'text-accent' : 'text-muted'
         }`}
@@ -59,7 +63,7 @@ export function NavDropdown({ group }: { group: ToolGroup }) {
               <li key={tool.href}>
                 <Link
                   href={tool.href}
-                  onClick={() => setOpenOn(null)}
+                  onClick={() => setOpen(false)}
                   aria-current={tool.href === pathname ? 'page' : undefined}
                   className={`flex gap-3 rounded-lg p-3 transition-colors hover:bg-surface-muted ${
                     tool.href === pathname ? 'bg-surface-muted' : ''
